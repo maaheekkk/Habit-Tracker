@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Bloom | Smart Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✿</span><span>habit<span class="brand-light">bloom</span></span></div>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard"><span>⌂</span> Dashboard</a>
+        <a class="nav-link" href="#habits-section"><span>✓</span> My Habits</a>
+        <a class="nav-link" href="#calendar-section"><span>▦</span> Calendar</a>
+      </nav>
+      <div class="sidebar-note"><span>✦</span><p>Small steps every day add up to big change.</p></div>
+      <div class="sidebar-bottom">A little better, daily.</div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR PERSONAL GROWTH SPACE</p><h1>Good things take <em>daily effort.</em></h1></div>
+        <div class="date-chip" id="today-label"></div>
+      </header>
+
+      <section class="stats-grid" aria-label="Habit statistics">
+        <article class="stat-card"><div class="stat-icon green">✿</div><p class="stat-label">Total habits</p><div class="stat-value" id="total-count">0</div><p class="stat-foot">Your routines in one place</p></article>
+        <article class="stat-card"><div class="stat-icon peach">✓</div><p class="stat-label">Completed today</p><div class="stat-value" id="completed-count">0 <small id="completion-percent">/ 0</small></div><p class="stat-foot">Celebrate every check-in</p></article>
+        <article class="stat-card"><div class="stat-icon yellow">◷</div><p class="stat-label">Still to do</p><div class="stat-value" id="pending-count">0</div><p class="stat-foot">One step at a time</p></article>
+        <article class="stat-card"><div class="stat-icon lavender">♨</div><p class="stat-label">Best current streak</p><div class="stat-value"><span id="best-streak">0</span><small> days</small></div><p class="stat-foot">Keep your momentum going</p></article>
+      </section>
+
+      <section class="quote-card"><div class="quote-symbol">“</div><div><p id="quote-text">Small progress is still progress.</p><p id="quote-author" class="quote-author">A reminder for today</p></div><button id="refresh-quote" class="icon-button" title="Get another quote" aria-label="Get another quote">↻</button></section>
+
+      <section class="content-grid">
+        <div class="habits-panel panel" id="habits-section">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR ROUTINE</p><h2>My habits</h2></div><button id="add-habit-btn" class="primary-btn">＋ Add habit</button></div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search habits..." aria-label="Search habits"></label><select id="filter-select" aria-label="Filter habits"><option value="all">All habits</option><option value="pending">Pending today</option><option value="completed">Completed today</option></select></div>
+          <div id="habit-list" class="habit-list"></div>
+          <div id="empty-state" class="empty-state"><div>🌱</div><h3>Your journey starts here</h3><p>Add your first habit and make today count.</p><button class="primary-btn" id="empty-add-btn">＋ Create a habit</button></div>
+        </div>
+
+        <div class="calendar-panel panel" id="calendar-section">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR CONSISTENCY</p><h2>Activity calendar</h2></div></div>
+          <div class="calendar-nav"><button class="icon-button" id="prev-month" aria-label="Previous month">‹</button><h3 id="month-label"></h3><button class="icon-button" id="next-month" aria-label="Next month">›</button></div>
+          <div class="calendar-grid" id="calendar-grid"></div>
+          <div class="calendar-legend"><span class="legend-dot"></span> At least one habit completed</div>
+          <div class="calendar-summary"><div class="summary-icon">✧</div><div><strong id="month-completions">0 check-ins</strong><p>completed this month</p></div></div>
+        </div>
+      </section>
+      <footer>Designed for the days you show up. <span>✿</span></footer>
+    </main>
+  </div>
+
+  <dialog id="habit-dialog">
+    <form id="habit-form">
+      <div class="dialog-heading"><div><p class="eyebrow">MAKE IT A ROUTINE</p><h2 id="dialog-title">Add a habit</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close">×</button></div>
+      <label class="field-label" for="habit-name">Habit name</label><input id="habit-name" maxlength="60" required placeholder="e.g. Drink 8 glasses of water">
+      <p class="form-help">Choose something small you can do consistently.</p>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancel-dialog">Cancel</button><button class="primary-btn" type="submit" id="save-habit-btn">Save habit</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>

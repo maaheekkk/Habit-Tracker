@@ -73,4 +73,66 @@ The application uses HTML5, CSS3 and JavaScript to provide a user-friendly exper
 | Async/Await | Asynchronous data fetching |
 | Git & GitHub | Version control and source code hosting |
 
-## 📂
+⚙️ How to Run the Project
+
+Clone or download the repository.
+
+Open the project folder in Visual Studio Code.
+
+Open index.html in your browser or use the Live Server extension.
+
+Add habits using the Add Habit button.
+
+Track daily progress using check-in buttons.
+
+View your streaks, search habits, apply filters and explore the calendar.
+
+🌐 API Integration
+
+The application integrates the DummyJSON Quotes API to retrieve random motivational quotes.
+
+API Endpoint:
+
+https://dummyjson.com/quotes/random
+
+The application uses the Fetch API with async/await to retrieve quote data and try-catch blocks to handle errors gracefully.
+
+💾 Data Storage
+
+Habit data is stored locally in the browser using LocalStorage. Each habit is represented as a JavaScript object containing its unique identifier, name and completion-date history.
+
+The stored data is retrieved when the application loads, allowing users to retain their habit records across browser refreshes.
+
+📱 Responsive Design
+
+The application is designed to adapt to different screen sizes using CSS Grid, Flexbox and media queries, providing an accessible interface across desktop, tablet and mobile devices.
+
+🎓 Academic Details
+
+Course: Web Development Foundations (CSB215)
+
+Project: Smart Habit Tracker – Habit Bloom
+
+Project Type: Individual Project
+
+Academic Task: Task 3
+
+👩‍💻 Author
+
+Developed as an individual academic project for CSB215 – Web Development Foundations.
+
+🚀 Future Enhancements
+
+Habit categories and personalized icons.
+
+Weekly progress charts.
+
+Notifications and reminders.
+
+Custom habit frequency.
+
+Dark mode.
+
+Export habit history.
+
+Small steps every day add up to big change. 🌱
